@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1f3d;
+    --navy2: #1a2f55;
+    --gold: #c8973a;
+    --gold-light: #f0c464;
+    --cream: #faf8f4;
+    --muted: #8a8680;
+    --border: rgba(0,0,0,0.09);
+    --success: #2d7a45;
+    --danger: #b03030;
+    --step-complete: #2d7a45;
+    --step-active: #c8973a;
+    --step-locked: #ccc;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 40px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 24px 56px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-badge {
+    width: 56px; height: 56px;
+    background: var(--gold);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .header-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 3px;
+  }
+  .progress-pill {
+    margin-left: auto;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+  }
+  .progress-pill span { color: var(--gold-light); font-weight: 500; }
+
+  /* ===== LAYOUT ===== */
+  .layout {
+    max-width: 980px;
+    margin: -16px auto 0;
+    padding: 0 16px 48px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    align-items: start;
+    transition: grid-template-columns 0.3s ease;
+  }
+  .layout.collapsed {
+    grid-template-columns: 64px 1fr;
+  }
+
+  @media (max-width: 768px) {
+    .layout, .layout.collapsed {
+      grid-template-columns: 1fr !important;
+    }
+    .sidebar {
+        position: relative !important;
+        top: 0 !important;
+        margin-bottom: 20px;
+    }
+    .layout.collapsed .step-item {
+        display: none;
+    }
+    .layout.collapsed .sidebar-head {
+        border-bottom: none;
+        justify-content: space-between;
+        padding: 14px 16px;
+    }
+    .layout.collapsed .sidebar-head-text {
+        display: block;
+    }
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    position: sticky;
+    top: 16px;
+    transition: all 0.3s ease;
+  }
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .sidebar-head-text {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .sidebar-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--navy);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding: 2px 6px;
+    transition: background 0.2s;
+  }
+  .sidebar-toggle:hover { background: #f0f0ee; }
+
+  .layout.collapsed .sidebar-head-text { display: none; }
+  .layout.collapsed .step-label { display: none; }
+  .layout.collapsed .step-item { justify-content: center; padding: 12px 0; }
+  .layout.collapsed .sidebar-head { justify-content: center; padding: 14px 0; }
+
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-item:hover { background: #fafaf8; }
+  .step-item.active {
+    background: #fffbf3;
+    border-left-color: var(--gold);
+  }
+  .step-item.complete { opacity: 0.8; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .step-num.locked { background: #f0f0ee; color: var(--muted); }
+  .step-num.active { background: var(--gold); color: #fff; }
+  .step-num.complete { background: var(--success); color: #fff; }
+  .step-num.complete::after { content: '✓'; }
+  .step-num.complete .num-text { display: none; }
+  .step-label {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .step-label strong {
+    display: block;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .step-label small {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main { display: flex; flex-direction: column; gap: 16px; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .card-head {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .step-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .card-head-text h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .card-head-text p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .card-body { padding: 20px 24px; }
+
+  /* ===== BADGES ===== */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .badge-gold { background: #fef4e0; color: #9a6c10; }
+  .badge-green { background: #e6f4ec; color: var(--success); }
+  .badge-blue { background: #e8f0fb; color: #2255a4; }
+  .badge-red { background: #fbeaea; color: var(--danger); }
+  .badge-gray { background: #f2f2f0; color: var(--muted); }
+
+  /* ===== STEP PANELS ===== */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ===== INTRO ===== */
+  .wm-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .wm-intro-item {
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .wm-intro-item .icon { font-size: 22px; margin-bottom: 8px; }
+  .wm-intro-item h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .wm-intro-item p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .info-banner {
+    background: #eff6ff;
+    border: 1px solid #c3d9f7;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #2255a4;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 16px;
+  }
+
+  /* ===== VIDEO PLACEHOLDER ===== */
+  .video-placeholder {
+    background: var(--navy);
+    border-radius: 12px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(200,151,58,0.3), transparent 70%);
+  }
+  .play-btn {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    z-index: 1;
+  }
+  .video-placeholder p { color: rgba(255,255,255,0.7); font-size: 13px; z-index: 1; }
+
+  .tip-list { list-style: none; }
+  .tip-list li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .tip-list li:last-child { border-bottom: none; }
+  .tip-list li::before { content: '▸'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+  /* ===== SCENARIO CARDS ===== */
+  .scenario-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .scenario-head {
+    background: #f5f4f0;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scenario-body { padding: 14px 16px; }
+  .scenario-body p { font-size: 13px; color: #3a3830; line-height: 1.6; margin-bottom: 12px; }
+  .objection-quote {
+    background: #fff8ee;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-style: italic;
+    color: #5a4f38;
+    margin-bottom: 12px;
+  }
+  .response-area {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    resize: vertical;
+    min-height: 80px;
+    background: #fafaf8;
+    margin-bottom: 10px;
+  }
+  .response-area:focus { outline: none; border-color: var(--gold); background: #fff; }
+  .best-answer {
+    background: #e9f5ee;
+    border: 1px solid #b7dcc6;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: #1f5e35;
+    display: none;
+    line-height: 1.6;
+  }
+  .best-answer.visible { display: block; }
+  .best-answer strong { font-weight: 500; display: block; margin-bottom: 4px; }
+
+  /* ===== CALL ASSESSMENT ===== */
+  .call-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .call-head {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .call-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .call-icon.good { background: #e6f4ec; }
+  .call-icon.bad { background: #fbeaea; }
+  .call-transcript {
+    padding: 14px 16px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #3a3830;
+    border-bottom: 1px solid var(--border);
+  }
+  .call-line { margin-bottom: 6px; }
+  .call-line .who { font-weight: 500; }
+  .call-line.counselor .who { color: var(--navy2); }
+  .call-line.student .who { color: #7a5a1e; }
+
+  /* ===== QUIZ ===== */
+  .quiz-q {
+    margin-bottom: 18px;
+  }
+  .quiz-q p { font-size: 13.5px; font-weight: 500; margin-bottom: 10px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-option {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fafaf8;
+    line-height: 1.5;
+  }
+  .quiz-option:hover { border-color: var(--gold); background: #fffbf3; }
+  .quiz-option.selected { border-color: var(--gold); background: #fffbf3; }
+  .quiz-option.correct { border-color: #2d7a45; background: #e9f5ee; color: #1a4a2a; }
+  .quiz-option.wrong { border-color: var(--danger); background: #fbeaea; color: #7a1a1a; }
+  .opt-letter {
+    width: 22px; height: 22px; min-width: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ===== READINESS METER ===== */
+  .readiness-card {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .readiness-card h3 { font-size: 14px; color: rgba(255,255,255,0.6); font-weight: 400; margin-bottom: 8px; }
+  .score-big { font-family: 'DM Serif Display', serif; font-size: 56px; color: var(--gold-light); line-height: 1; }
+  .score-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+  .meter-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin: 16px 0 8px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 1s ease;
+  }
+
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-name { flex: 1; }
+  .skill-bar-track {
+    width: 120px;
+    height: 5px;
+    background: #f0ede8;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--gold);
+  }
+  .skill-pct { width: 36px; text-align: right; font-size: 12px; color: var(--muted); }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: var(--navy2); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: #b5872f; }
+  .btn-ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: #f5f4f0; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== PRODUCT TRAINING ===== */
+  .module-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .module-tile {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .module-tile:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .module-tile.locked { opacity: 0.5; cursor: default; pointer-events: none; }
+  .module-icon { font-size: 24px; margin-bottom: 8px; }
+  .module-tile h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .module-tile p { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .module-tile .status { margin-top: 8px; }
+
+  /* ===== FINAL ANALYSIS ===== */
+  .final-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .final-metric {
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .final-metric .num { font-size: 28px; font-family: 'DM Serif Display', serif; color: var(--navy); }
+  .final-metric .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .verdict-box {
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .verdict-ready { background: #e9f5ee; border: 1px solid #b7dcc6; }
+  .verdict-training { background: #fff8ee; border: 1px solid #f0d49a; }
+  .verdict-box .icon { font-size: 32px; margin-bottom: 8px; }
+  .verdict-box h3 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+  .verdict-box p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; gap: 10px;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon { flex-shrink: 0; margin-top: 1px; }
+
+  /* ===== TABS ===== */
+  .tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+  .tab-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===== AI FEATURES ===== */
+  .btn-ai { background: linear-gradient(135deg, #6b4c9a 0%, #4a2e70 100%); color: #fff; border: none; margin-bottom: 12px; }
+  .btn-ai:hover { background: linear-gradient(135deg, #5a3d82 0%, #392157 100%); }
+  .btn-ai:disabled { opacity: 0.7; cursor: not-allowed; }
+  .ai-feedback-box {
+    margin-bottom: 14px;
+    padding: 14px;
+    background: #f8f6fb;
+    border: 1px solid #dcd3ea;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #3b2c52;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-badge">W</div>
+    <div class="header-text">
+      <h1>West Mount Counselor Training</h1>
+      <p>Complete all 6 steps to become a certified call counselor</p>
+    </div>
+    <div class="progress-pill">Step <span id="progress-text">1</span> of 6</div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <div class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-head-text">Training Path</span>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+    </div>
+    <div class="step-item active" onclick="showStep(1)" id="nav-1">
+      <div class="step-num active"><span class="num-text">1</span></div>
+      <div class="step-label">
+        <strong>Introduction</strong>
+        <small>West Mount overview</small>
+      </div>
+    </div>
+    <div class="step-item" onclick="handleStepNav(2)" id="nav-2">
+      <div class="step-num locked"><span class="num-text">2</span></div>
+      <div class="step-label">
+        <strong>Communication</strong>
+        <small>Call pitching skills</small>
+      </div>
+    </div>
+    <div class="step-item" onclick="handleStepNav(3)" id="nav-3">
+      <div class="step-num locked"><span class="num-text">3</span></div>
+      <div class="step-label">
+        <strong>Objection Handling</strong>
+        <small>Situation scenarios</small>
+      </div>
+    </div>
+    <div class="step-item" onclick="handleStepNav(4)" id="nav-4">
+      <div class="step-num locked"><span class="num-text">4</span></div>
+      <div class="step-label">
+        <strong>Call Assessment</strong>
+        <small>Good vs bad calls</small>
+      </div>
+    </div>
+    <div class="step-item" onclick="handleStepNav(5)" id="nav-5">
+      <div class="step-num locked"><span class="num-text">5</span></div>
+      <div class="step-label">
+        <strong>Product Training</strong>
+        <small>Class → Mock call</small>
+      </div>
+    </div>
+    <div class="step-item" onclick="handleStepNav(6)" id="nav-6">
+      <div class="step-num locked"><span class="num-text">6</span></div>
+      <div class="step-label">
+        <strong>Final Analysis</strong>
+        <small>Readiness check</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="panel active" id="step-1">
+      <div class="card">
+        <div class="card-head">
+          <div class="step-icon" style="background:#eff6ff;">🏫</div>
+          <div class="card-head-text">
+            <h2>Welcome to West Mount</h2>
+            <p>Step 1 · Introduction & Company Overview</p>
+          </div>
+          <span class="badge badge-blue" style="margin-left:auto;">Orientation</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13.5px;line-height:1.7;color:#3a3830;margin-bottom:12px;">
+            West Mount Study Abroad helps students pursue higher education overseas by matching them with the right courses and universities based on their unique career goals. Our student-centric approach ensures we deeply understand each applicant's background before making recommendations.
+          </p>
+          <p style="font-size:13.5px;line-height:1.7;color:#3a3830;margin-bottom:12px;">
+            Originally focused on Business and Commerce programs in Ireland, our services have expanded globally. We now cover a wide range of disciplines, including MBBS, Nursing, Engineering, Pharmacy, and Computing across multiple countries.
+          </p>
+          <p style="font-size:13.5px;line-height:1.7;color:#3a3830;margin-bottom:16px;">
+            We provide complete end-to-end support—from career guidance and university selection to application processing and visa assistance—guiding students at every step of their journey.
+          </p>
+          <div class="wm-intro-grid">
+            <div class="wm-intro-item">
+              <div class="icon">🎯</div>
+              <h4>Our Mission</h4>
+              <p>To eliminate the obstacles in international education, ensuring that every student has access to the guidance and support they need to pursue their studies abroad.</p>
+            </div>
+            <div class="wm-intro-item">
+              <div class="icon">👁️</div>
+              <h4>Our Vision</h4>
+              <p>To establish ourselves as a leading and dynamic contributor to the field of overseas education, specializing in accounting and finance courses. We aim to offer global competencies and opportunities that empower aspirants to achieve their educational goals abroad.</p>
+            </div>
+            <a href="https://classroom.google.com/c/ODMxMjgwNzYwOTEw/a/ODMxMjc5NzU0OTg4/details" target="_blank" class="wm-intro-item" style="grid-column: 1 / -1; text-decoration: none; display: flex; align-items: center; justify-content: space-between; background: var(--navy); border: none; padding: 16px 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="font-size: 24px;">▶️</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 14.5px; color: #fff; margin-bottom: 2px;">Discover West Mount</h4>
+                  <p style="margin: 0; color: rgba(255,255,255,0.7); font-size: 12.5px;">Click here to watch more details about West Mount</p>
+                </div>
+              </div>
+              <div class="btn btn-gold" style="margin: 0;">Watch Now ↗</div>
+            </a>
+          </div>
+          <div class="info-banner">
+            <span>ℹ️</span>
+            <span>This training is divided into 6 steps. Complete each step to unlock the next. Your progress is tracked and a final readiness report will be generated at the end.</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="step-icon" style="background:#fef4e0;">📋</div>
+          <div class="card-head-text">
+            <h2>Training Overview</h2>
+            <p>What you'll learn across 6 steps</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li><span class="check-icon">🎤</span><span><strong>Communication & Pitching</strong> — how to open a call, build rapport, and deliver value clearly.</span></li>
+            <li><span class="check-icon">🛡️</span><span><strong>Objection Handling</strong> — real-world scenarios where you practice your responses.</span></li>
+            <li><span class="check-icon">🎧</span><span><strong>Call Assessment</strong> — listen to real call examples and complete a scored questionnaire.</span></li>
+            <li><span class="check-icon">📚</span><span><strong>Product Training</strong> — deep-dive into our programs, pricing, and USPs.</span></li>
+            <li><span class="check-icon">✅</span><span><strong>Final Readiness Analysis</strong> — a comprehensive check before you go live on calls.</span></li>
+          </ul>
+          <div class="nav-row">
+            <span style="font-size:12px;color:var(--muted);">Ready to begin?</span>
+            <button class="btn btn-gold" onclick="completeStep(1)">Start Training →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="step-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="step-icon" style="background:#f0faf4;">🎤</div>
+          <div class="card-head-text">
+            <h2>Communication & Call Pitching</h2>
+            <p>Step 2 · The art of connecting over a call</p>
+          </div>
+          <span class="badge badge-green" style="margin-left:auto;">Core Skill</span>
+        </div>
+        <div class="card-body">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this,'comm','audio')">🎧 Audio</button>
+            <button class="tab-btn" onclick="switchTab(this,'comm','framework')">🗺️ Framework</button>
+            <button class="tab-btn" onclick="switchTab(this,'comm','tips')">💡 Tips</button>
+            <button class="tab-btn" onclick="switchTab(this,'comm','assessment')">📝 Assessment</button>
+          </div>
+
+          <div class="tab-panel active" id="comm-audio">
+            <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
+              <div style="font-size: 32px; margin-bottom: 12px;">🎧</div>
+              <h3 style="font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 8px;">Introduction to Call Pitching</h3>
+              <p style="font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 480px; margin: 0 auto 24px;">Listen to this audio session to understand the psychology behind effective counseling calls. Topics include: first impression principles, tone and pacing, and the AIDA framework adapted for education counseling.</p>
+              <a href="https://classroom.google.com/c/ODMxMjgwNzYwOTEw/a/ODM5MTU1MDM2MzYx/details" target="_blank" class="btn btn-primary" style="text-decoration: none;">Click here to play the audio ↗</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="comm-framework">
+            <div class="scenario-card">
+              <div class="scenario-head">📌 The CARE Framework for Counseling Calls</div>
+              <div class="scenario-body">
+                <ul class="tip-list">
+                  <li><strong>C – Connect</strong> · Open warmly. Use the student's name. Acknowledge their situation before anything else.</li>
+                  <li><strong>A – Assess</strong> · Ask open-ended questions. Understand their goals, concerns, timeline, and budget.</li>
+                  <li><strong>R – Recommend</strong> · Match them to a program. Don't list everything — guide them to 1–2 best fits.</li>
+                  <li><strong>E – Encourage</strong> · Address hesitation, share success stories, and give a clear next step.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="scenario-card">
+              <div class="scenario-head">🎯 Opening a Call — Script Template</div>
+              <div class="scenario-body">
+                <div class="objection-quote">
+                  "Hi [Name], this is [Your Name] from West Mount! I saw you reached out about [course/program]. I just wanted to take a few minutes to understand what you're looking for and see how we can best help you — is now a good time?"
+                </div>
+                <p style="font-size:12.5px;color:var(--muted);">Key elements: personal name, empathy opener, permission question. Never jump straight to pitching.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="comm-tips">
+            <ul class="tip-list">
+              <li>Smile while you talk — listeners can hear it. It changes your tone naturally.</li>
+              <li>Pause for 2–3 seconds after the student speaks before responding. This shows you actually processed what they said.</li>
+              <li>Mirror their language — if they say "anxious about the future," use "anxious" not "concerned."</li>
+              <li>Avoid filler words (um, uh, like, you know). Replace with a confident pause.</li>
+              <li>End every call with a crystal-clear next step: "So I'll send you the brochure and call back Thursday at 3pm — does that work?"</li>
+              <li>Never say "I don't know." Say "Great question — let me find that out for you and follow up."</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="comm-assessment">
+            <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
+              <div style="font-size: 32px; margin-bottom: 12px;">📝</div>
+              <h3 style="font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 8px;">Communication Assessment</h3>
+              <p style="font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 480px; margin: 0 auto 24px;">Please complete the communication and pitching assessment to verify your understanding of the call framework and basic etiquette.</p>
+              <a href="https://classroom.google.com/c/ODMxMjgwNzYwOTEw/a/ODQ4OTUyNDUxNDQ1/details" target="_blank" class="btn btn-primary" style="text-decoration: none;">Take the Assessment ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding-top:16px;">
+          <div class="nav-row" style="margin-top:0;padding-top:0;border-top:none;">
+            <button class="btn btn-ghost btn-sm" onclick="showStep(1)">← Back</button>
+            <button class="btn btn-gold" onclick="completeStep(2)">Complete & Continue →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="step-3">
+      <div class="card">
+        <div class="card-head">
+          <div class="step-icon" style="background:#fff5f0;">🛡️</div>
+          <div class="card-head-text">
+            <h2>Objection & Situation Handling</h2>
+            <p>Step 3 · Practice with real-world scenarios</p>
+          </div>
+          <span class="badge badge-gold" style="margin-left:auto;">Assignment</span>
+        </div>
+        <div class="card-body">
+          <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
+            <div style="font-size: 32px; margin-bottom: 12px;">🛡️</div>
+            <h3 style="font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 8px;">Objection Handling Assignment</h3>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 480px; margin: 0 auto 24px;">Practice your responses to common student objections like "I need time to think" and "It's too expensive". Please complete the scenarios on Google Classroom.</p>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <a href="#" target="_blank" class="btn btn-primary" style="text-decoration: none;">Go to Assignment ↗</a>
+              <a href="#" target="_blank" class="btn btn-ghost" style="text-decoration: none;">Go to Assessment ↗</a>
+            </div>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn btn-ghost btn-sm" onclick="showStep(2)">← Back</button>
+            <button class="btn btn-gold" onclick="completeStep(3)">Complete & Continue →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="step-4">
+      <div class="card">
+        <div class="card-head">
+          <div class="step-icon" style="background:#f0faf4;">🎧</div>
+          <div class="card-head-text">
+            <h2>Good Call & Bad Call Assessment</h2>
+            <p>Step 4 · Listen, analyze, and score</p>
+          </div>
+          <span class="badge badge-green" style="margin-left:auto;">Scored</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13px;color:#3a3830;margin-bottom:16px;line-height:1.6;">Study the two call transcripts below. Then answer the questionnaire to demonstrate how deeply you understand what makes a call effective.</p>
+
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this,'call','good')">✅ Good Call</button>
+            <button class="tab-btn" onclick="switchTab(this,'call','bad')">❌ Bad Call</button>
+            <button class="tab-btn" onclick="switchTab(this,'call','quiz')">📝 Review</button>
+          </div>
+
+          <div class="tab-panel active" id="call-good">
+            <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
+              <div style="font-size: 32px; margin-bottom: 12px;">✅</div>
+              <h3 style="font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 16px;">Good Call Example</h3>
+              <a href="#" target="_blank" class="btn btn-primary" style="text-decoration: none;">🎧 Click here to hear the call ↗</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="call-bad">
+            <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
+              <div style="font-size: 32px; margin-bottom: 12px;">❌</div>
+              <h3 style="font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 16px;">Bad Call Example</h3>
+              <a href="#" target="_blank" class="btn btn-primary" style="text-decoration: none;">🎧 Click here to hear the call ↗</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="call-quiz">
+            <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
+              <div style="font-size: 32px; margin-bottom: 12px;">📝</div>
+              <h3 style="font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 16px;">Call Assessment Review</h3>
+              <a href="#" target="_blank" class="btn btn-primary" style="text-decoration: none;">📝 Review the calls ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding-top:16px;">
+          <div class="nav-row" style="margin-top:0;padding-top:0;border-top:none;">
+            <button class="btn btn-ghost btn-sm" onclick="showStep(3)">← Back</button>
+            <button class="btn btn-gold" onclick="completeStep(4)" id="step4-next">Analyze & Continue →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="step-5">
+      <div class="card">
+        <div class="card-head">
+          <div class="step-icon" style="background:#f0faf4;">📚</div>
+          <div class="card-head-text">
+            <h2>Product Training</h2>
+            <p>Step 5 · Based on your performance</p>
+          </div>
+          <span class="badge badge-green" style="margin-left:auto;">Adaptive</span>
+        </div>
+        <div class="card-body">
+          <div id="comm-ready-path">
+            <div class="info-banner" style="margin-bottom:16px;">
+              <span>✅</span>
+              <span><strong>Communication skills: Ready.</strong> Proceed with full product modules.</span>
+            </div>
+            <div class="module-grid">
+              <!-- Ireland -->
+              <div class="module-tile" style="display: flex; flex-direction: column;">
+                <div class="module-icon">🇮🇪</div>
+                <h4>Ireland</h4>
+                <p style="margin-bottom: 16px; flex-grow: 1;">Top universities, business/finance programs, and visa requirements.</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <a href="#" target="_blank" class="btn btn-primary btn-sm" style="justify-content: center; text-decoration: none;">▶️ Watch Video</a>
+                  <a href="#" target="_blank" class="btn btn-ghost btn-sm" style="justify-content: center; text-decoration: none;">📝 Assessment</a>
+                </div>
+              </div>
+              
+              <!-- UK -->
+              <div class="module-tile" style="display: flex; flex-direction: column;">
+                <div class="module-icon">🇬🇧</div>
+                <h4>UK</h4>
+                <p style="margin-bottom: 16px; flex-grow: 1;">Computing, Healthcare, Engineering programs and post-study work visas.</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <a href="#" target="_blank" class="btn btn-primary btn-sm" style="justify-content: center; text-decoration: none;">▶️ Watch Video</a>
+                  <a href="#" target="_blank" class="btn btn-ghost btn-sm" style="justify-content: center; text-decoration: none;">📝 Assessment</a>
+                </div>
+              </div>
+
+              <!-- Australia -->
+              <div class="module-tile" style="display: flex; flex-direction: column;">
+                <div class="module-icon">🇦🇺</div>
+                <h4>Australia</h4>
+                <p style="margin-bottom: 16px; flex-grow: 1;">Nursing, IT, Engineering pathways and regional study incentives.</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <a href="#" target="_blank" class="btn btn-primary btn-sm" style="justify-content: center; text-decoration: none;">▶️ Watch Video</a>
+                  <a href="#" target="_blank" class="btn btn-ghost btn-sm" style="justify-content: center; text-decoration: none;">📝 Assessment</a>
+                </div>
+              </div>
+
+              <!-- Austria -->
+              <div class="module-tile" style="display: flex; flex-direction: column;">
+                <div class="module-icon">🇦🇹</div>
+                <h4>Austria</h4>
+                <p style="margin-bottom: 16px; flex-grow: 1;">Affordable tuition, living costs, and emerging European opportunities.</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <a href="#" target="_blank" class="btn btn-primary btn-sm" style="justify-content: center; text-decoration: none;">▶️ Watch Video</a>
+                  <a href="#" target="_blank" class="btn btn-ghost btn-sm" style="justify-content: center; text-decoration: none;">📝 Assessment</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="comm-training-path" style="display:none;">
+            <div class="info-banner" style="background:#fff8ee;border-color:#f0d49a;color:#7a5a10;margin-bottom:16px;">
+              <span>⚠️</span>
+              <span><strong>Communication needs improvement.</strong> Let's focus on fundamentals.</span>
+            </div>
+            <p>Review the CARE framework and redo Step 4 before starting product modules.</p>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn btn-ghost btn-sm" onclick="showStep(4)">← Back</button>
+            <button class="btn btn-gold" onclick="completeStep(5)">Complete & Continue →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="step-6">
+      <div class="card">
+        <div class="card-head">
+          <div class="step-icon" style="background:#eff6ff;">📊</div>
+          <div class="card-head-text">
+            <h2>Final Counselor Analysis</h2>
+            <p>Step 6 · Comprehensive readiness report</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="verdict-box verdict-ready" id="verdict-ready">
+            <div class="icon">🎉</div>
+            <h3 style="color:var(--success);">Congratulations!</h3>
+            <p>You have successfully completed the training. Get started with the counseling!</p>
+          </div>
+
+          <div class="verdict-box verdict-training" id="verdict-training" style="display:none;">
+            <div class="icon">📖</div>
+            <h3 style="color:#9a6c10;">Additional Training Recommended</h3>
+            <p>We recommend revisiting the Product Knowledge modules.</p>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn btn-ghost btn-sm" onclick="showStep(5)">← Back</button>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 13px; color: var(--muted);">Please share your thoughts on this training:</span>
+              <a href="#" target="_blank" class="btn btn-primary" style="text-decoration: none;">📝 Upload Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div></div><script>
+  let currentStep = 1;
+  let completedSteps = new Set();
+  let quizAnswers = {};
+  const correctAnswers = { q1: 'A', q2: 'A' };
+
+  function toggleSidebar() {
+    document.querySelector('.layout').classList.toggle('collapsed');
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.step-item').forEach(el => el.classList.remove('active'));
+    document.getElementById('step-' + n).classList.add('active');
+    document.getElementById('nav-' + n).classList.add('active');
+    document.getElementById('progress-text').textContent = n;
+    currentStep = n;
+    window.scrollTo(0,0);
+  }
+
+  function handleStepNav(n) {
+    if (completedSteps.has(n-1) || n === 1) {
+        showStep(n);
+    }
+  }
+
+  function completeStep(n) {
+    completedSteps.add(n);
+    const numEl = document.querySelector('#nav-' + n + ' .step-num');
+    numEl.className = 'step-num complete';
+    numEl.innerHTML = '<span class="num-text"></span>';
+    const next = n + 1;
+    if (next <= 6) {
+      const nextNum = document.querySelector('#nav-' + next + ' .step-num');
+      if (nextNum.classList.contains('locked')) {
+        nextNum.className = 'step-num active';
+      }
+      showStep(next);
+    }
+  }
+
+  function switchTab(btn, group, panel) {
+    const parent = btn.closest('.card-body');
+    parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(group + '-' + panel).classList.add('active');
+  }
+
+  function toggleAnswer(btn) {
+    const ans = btn.nextElementSibling;
+    if (ans.classList.contains('visible')) {
+      ans.classList.remove('visible');
+      btn.textContent = 'Show Best Response ↓';
+    } else {
+      ans.classList.add('visible');
+      btn.textContent = 'Hide Response ↑';
+    }
+  }
+
+  function selectOpt(el, question, answer) {
+    const parent = el.closest('.quiz-options');
+    parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    quizAnswers[question] = answer;
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    let total = 2;
+    ['q1','q2'].forEach(q => {
+      if (quizAnswers[q] === correctAnswers[q]) score++;
+    });
+
+    document.getElementById('quiz-form').style.display = 'none';
+    const result = document.getElementById('quiz-result');
+    result.style.display = 'block';
+
+    document.getElementById('quiz-score-display').textContent = score + '/' + total;
+    const pct = Math.round(score / total * 100);
+    document.getElementById('quiz-meter').style.width = pct + '%';
+
+    const labels = ['Needs review', 'Keep working', 'Perfect score!'];
+    document.getElementById('quiz-score-label').textContent = labels[score] || labels[0];
+
+    let feedback = score === total ? '✅ Great work! Proceed to Step 5.' : '⚠️ Review the Good vs Bad call differences again.';
+    document.getElementById('quiz-feedback').textContent = feedback;
+
+    // Adaptive Step 5
+    if (score === total) {
+      document.getElementById('comm-ready-path').style.display = 'block';
+      document.getElementById('comm-training-path').style.display = 'none';
+      document.getElementById('verdict-ready').style.display = 'block';
+      document.getElementById('verdict-training').style.display = 'none';
+    } else {
+      document.getElementById('comm-ready-path').style.display = 'none';
+      document.getElementById('comm-training-path').style.display = 'block';
+      document.getElementById('verdict-ready').style.display = 'none';
+      document.getElementById('verdict-training').style.display = 'block';
+    }
+  }
+
+  // ===== GEMINI API INTEGRATION =====
+  const apiKey = ""; // Provided by environment
+
+  async function fetchWithRetry(url, options, retries = 5) {
+    const delays = [1000, 2000, 4000, 8000, 16000];
+    for (let i = 0; i < retries; i++) {
+      try {
+        const response = await fetch(url, options);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        return await response.json();
+      } catch (e) {
+        if (i === retries - 1) throw e;
+        await new Promise(res => setTimeout(res, delays[i]));
+      }
+    }
+  }
+
+  async function callGemini(prompt) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+    const payload = {
+      contents: [{ parts: [{ text: prompt }] }],
+      systemInstruction: { parts: [{ text: "You are an expert counselor trainer for West Mount Study Abroad. Keep feedback concise, supportive, and practical (2-3 sentences max). Use formatting like bolding for emphasis. Directly evaluate the trainee's response." }] }
+    };
+    
+    try {
+      const data = await fetchWithRetry(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || "No feedback generated.";
+    } catch (error) {
+      console.error("Gemini API Error:", error);
+      return "⚠️ Could not connect to AI trainer. Please try again later.";
+    }
+  }
+
+  async function evaluateStep2() {
+    const text = document.getElementById('step2-response').value;
+    const box = document.getElementById('ai-feedback-step2');
+    
+    if(!text.trim()) {
+      box.style.display = 'block';
+      box.innerHTML = "<span style='color:var(--danger);'>Please type a call opening first so I can evaluate it!</span>";
+      return;
+    }
+    
+    const btn = document.getElementById('btn-eval-step2');
+    btn.disabled = true;
+    btn.innerHTML = "✨ Analyzing...";
+    box.style.display = 'block';
+    box.innerHTML = "<i>AI Trainer is evaluating your opening...</i>";
+    
+    const prompt = `A trainee wrote this opening statement for a call with a student inquiring about an MBA program:\n\n"${text}"\n\nEvaluate this opening statement based on the CARE framework (Connect, Assess). Did they introduce themselves? Did they ask permission to talk? Are they empathetic? Provide constructive feedback.`;
+    
+    const feedback = await callGemini(prompt);
+    box.innerHTML = `<strong>✨ AI Trainer Feedback:</strong><br>${feedback.replace(/\n/g, '<br>')}`;
+    
+    btn.disabled = false;
+    btn.innerHTML = "✨ Get AI Feedback";
+  }
+
+  async function evaluateScenario(inputId, context, objection, feedbackId, btn) {
+    const text = document.getElementById(inputId).value;
+    const box = document.getElementById(feedbackId);
+    
+    if(!text.trim()) {
+      box.style.display = 'block';
+      box.innerHTML = "<span style='color:var(--danger);'>Please type your response first so I can evaluate it!</span>";
+      return;
+    }
+    
+    const originalBtnText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = "✨ Evaluating...";
+    box.style.display = 'block';
+    box.innerHTML = "<i>AI Trainer is analyzing your response...</i>";
+    
+    const prompt = `Context: ${context}\nStudent Objection: "${objection}"\nTrainee Response: "${text}"\n\nEvaluate the trainee's response. Did they validate the concern instead of arguing? Did they pivot to value or establish a firm next step? Give a brief evaluation and a score out of 10.`;
+    
+    const feedback = await callGemini(prompt);
+    box.innerHTML = `<strong>✨ AI Evaluation:</strong><br>${feedback.replace(/\n/g, '<br>')}`;
+    
+    btn.disabled = false;
+    btn.innerHTML = originalBtnText;
+  }
+</script>
+</body>
+</html>
