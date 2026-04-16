@@ -29,7 +29,224 @@
     min-height: 100vh;
   }
 
+  /* ===== LOGIN OVERLAY ===== */
+  #login-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+  }
+  #login-screen.hidden { display: none; }
+
+  .login-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+  }
+  .login-logo {
+    width: 52px; height: 52px;
+    background: var(--gold);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    font-family: 'DM Serif Display', serif;
+    margin-bottom: 20px;
+  }
+  .login-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 500; color: var(--navy); margin-bottom: 6px; letter-spacing: 0.3px; }
+  .form-group input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: #fafaf8;
+    transition: border-color 0.15s;
+  }
+  .form-group input:focus { outline: none; border-color: var(--gold); background: #fff; }
+
+  .login-error {
+    background: #fbeaea;
+    border: 1px solid #e5b8b8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--danger);
+    margin-bottom: 16px;
+    display: none;
+  }
+  .login-loading {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px 0;
+    display: none;
+  }
+
+  /* ===== ADMIN DASHBOARD ===== */
+  #admin-screen {
+    display: none;
+    min-height: 100vh;
+    background: var(--cream);
+  }
+  #admin-screen.visible { display: block; }
+
+  .admin-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    padding: 0;
+  }
+  .admin-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .admin-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    flex: 1;
+  }
+  .admin-header p { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+  .admin-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px;
+  }
+
+  .admin-tabs { display: flex; gap: 4px; margin-bottom: 24px; }
+  .admin-tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .admin-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+
+  .admin-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .admin-card-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .admin-card-head h3 { font-size: 15px; font-weight: 500; }
+  .admin-card-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .admin-card-body { padding: 20px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .stat-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .stat-box .num { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--navy); line-height: 1; }
+  .stat-box .lbl { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: #f5f4f0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--navy);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #fafaf8; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .badge-gold { background: #fef4e0; color: #9a6c10; }
+  .badge-green { background: #e6f4ec; color: var(--success); }
+  .badge-blue { background: #e8f0fb; color: #2255a4; }
+  .badge-red { background: #fbeaea; color: var(--danger); }
+  .badge-gray { background: #f2f2f0; color: var(--muted); }
+
+  .inline-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .inline-form .form-group { margin-bottom: 0; flex: 1; min-width: 140px; }
+
+  .add-user-form {
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .add-user-form h4 { font-size: 13px; font-weight: 500; margin-bottom: 14px; }
+
+  .alert {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .alert-success { background: #e9f5ee; border: 1px solid #b7dcc6; color: #1f5e35; }
+  .alert-error   { background: #fbeaea; border: 1px solid #e5b8b8; color: var(--danger); }
+
+  .score-bar-wrap { display: flex; align-items: center; gap: 10px; }
+  .mini-bar { flex: 1; height: 5px; background: #f0ede8; border-radius: 3px; overflow: hidden; max-width: 100px; }
+  .mini-bar-fill { height: 100%; border-radius: 3px; background: var(--gold); }
+
   /* ===== HEADER ===== */
+  #training-app { display: none; }
+  #training-app.visible { display: block; }
+
   .header {
     background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
     padding: 0;
@@ -76,8 +293,13 @@
     color: rgba(255,255,255,0.6);
     margin-top: 3px;
   }
-  .progress-pill {
+  .header-right {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-pill {
     background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 100px;
@@ -87,6 +309,19 @@
     white-space: nowrap;
   }
   .progress-pill span { color: var(--gold-light); font-weight: 500; }
+  .user-pill {
+    background: rgba(200,151,58,0.25);
+    border: 1px solid rgba(200,151,58,0.4);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .user-pill:hover { background: rgba(200,151,58,0.35); }
 
   /* ===== LAYOUT ===== */
   .layout {
@@ -99,30 +334,24 @@
     align-items: start;
     transition: grid-template-columns 0.3s ease;
   }
-  .layout.collapsed {
-    grid-template-columns: 64px 1fr;
-  }
+  .layout.collapsed { grid-template-columns: 64px 1fr; }
 
   @media (max-width: 768px) {
     .layout, .layout.collapsed {
       grid-template-columns: 1fr !important;
     }
     .sidebar {
-        position: relative !important;
-        top: 0 !important;
-        margin-bottom: 20px;
+      position: relative !important;
+      top: 0 !important;
+      margin-bottom: 20px;
     }
-    .layout.collapsed .step-item {
-        display: none;
-    }
-    .layout.collapsed .sidebar-head {
-        border-bottom: none;
-        justify-content: space-between;
-        padding: 14px 16px;
-    }
-    .layout.collapsed .sidebar-head-text {
-        display: block;
-    }
+    .layout.collapsed .step-item { display: none; }
+    .layout.collapsed .sidebar-head { border-bottom: none; justify-content: space-between; padding: 14px 16px; }
+    .layout.collapsed .sidebar-head-text { display: block; }
+    .header-inner { flex-wrap: wrap; }
+    .header-right { margin-left: 0; width: 100%; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .inline-form { flex-direction: column; }
   }
 
   /* ===== SIDEBAR ===== */
@@ -143,76 +372,42 @@
     border-bottom: 1px solid var(--border);
     color: var(--muted);
   }
-  .sidebar-head-text {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-  }
+  .sidebar-head-text { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; }
   .sidebar-toggle {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--navy);
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-    padding: 2px 6px;
-    transition: background 0.2s;
+    background: none; border: none; cursor: pointer; color: var(--navy); font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px; padding: 2px 6px; transition: background 0.2s;
   }
   .sidebar-toggle:hover { background: #f0f0ee; }
-
   .layout.collapsed .sidebar-head-text { display: none; }
   .layout.collapsed .step-label { display: none; }
   .layout.collapsed .step-item { justify-content: center; padding: 12px 0; }
   .layout.collapsed .sidebar-head { justify-content: center; padding: 14px 0; }
 
   .step-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; cursor: pointer;
     border-left: 3px solid transparent;
     transition: all 0.15s;
     border-bottom: 1px solid var(--border);
   }
   .step-item:last-child { border-bottom: none; }
   .step-item:hover { background: #fafaf8; }
-  .step-item.active {
-    background: #fffbf3;
-    border-left-color: var(--gold);
-  }
+  .step-item.active { background: #fffbf3; border-left-color: var(--gold); }
   .step-item.complete { opacity: 0.8; }
   .step-num {
-    width: 28px; height: 28px;
-    border-radius: 50%;
+    width: 28px; height: 28px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 11px;
-    font-weight: 600;
-    flex-shrink: 0;
-    transition: all 0.2s;
+    font-size: 11px; font-weight: 600; flex-shrink: 0; transition: all 0.2s;
   }
   .step-num.locked { background: #f0f0ee; color: var(--muted); }
   .step-num.active { background: var(--gold); color: #fff; }
   .step-num.complete { background: var(--success); color: #fff; }
   .step-num.complete::after { content: '✓'; }
   .step-num.complete .num-text { display: none; }
-  .step-label {
-    font-size: 12px;
-    line-height: 1.35;
-  }
-  .step-label strong {
-    display: block;
-    font-weight: 500;
-    color: var(--navy);
-  }
-  .step-label small {
-    color: var(--muted);
-    font-size: 11px;
-  }
+  .step-label { font-size: 12px; line-height: 1.35; }
+  .step-label strong { display: block; font-weight: 500; color: var(--navy); }
+  .step-label small { color: var(--muted); font-size: 11px; }
 
   /* ===== MAIN CONTENT ===== */
   .main { display: flex; flex-direction: column; gap: 16px; }
@@ -227,306 +422,138 @@
   .card-head {
     padding: 20px 24px 16px;
     border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    display: flex; align-items: center; gap: 14px;
   }
   .step-icon {
-    width: 44px; height: 44px;
-    border-radius: 12px;
+    width: 44px; height: 44px; border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
+    font-size: 20px; flex-shrink: 0;
   }
-  .card-head-text h2 {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--navy);
-  }
-  .card-head-text p {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
+  .card-head-text h2 { font-size: 16px; font-weight: 500; color: var(--navy); }
+  .card-head-text p { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .card-body { padding: 20px 24px; }
 
-  /* ===== BADGES ===== */
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 100px;
-  }
-  .badge-gold { background: #fef4e0; color: #9a6c10; }
-  .badge-green { background: #e6f4ec; color: var(--success); }
-  .badge-blue { background: #e8f0fb; color: #2255a4; }
-  .badge-red { background: #fbeaea; color: var(--danger); }
-  .badge-gray { background: #f2f2f0; color: var(--muted); }
-
-  /* ===== STEP PANELS ===== */
-  .panel { display: none; }
-  .panel.active { display: block; }
-
   /* ===== INTRO ===== */
-  .wm-intro-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 16px;
-  }
+  .wm-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
   .wm-intro-item {
-    background: #faf9f6;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
+    background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
   }
   .wm-intro-item .icon { font-size: 22px; margin-bottom: 8px; }
   .wm-intro-item h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
   .wm-intro-item p { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
   .info-banner {
-    background: #eff6ff;
-    border: 1px solid #c3d9f7;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 13px;
-    color: #2255a4;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin-top: 16px;
+    background: #eff6ff; border: 1px solid #c3d9f7; border-radius: 10px;
+    padding: 12px 16px; font-size: 13px; color: #2255a4;
+    display: flex; gap: 10px; align-items: flex-start; margin-top: 16px;
   }
 
   /* ===== VIDEO PLACEHOLDER ===== */
   .video-placeholder {
-    background: var(--navy);
-    border-radius: 12px;
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 10px;
-    cursor: pointer;
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
+    background: var(--navy); border-radius: 12px; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px; cursor: pointer;
+    margin-bottom: 16px; position: relative; overflow: hidden;
   }
   .video-placeholder::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    content: ''; position: absolute; inset: 0;
     background: radial-gradient(ellipse at 30% 60%, rgba(200,151,58,0.3), transparent 70%);
   }
   .play-btn {
-    width: 52px; height: 52px;
-    background: rgba(255,255,255,0.15);
-    border: 2px solid rgba(255,255,255,0.4);
-    border-radius: 50%;
+    width: 52px; height: 52px; background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    color: #fff;
-    z-index: 1;
+    font-size: 20px; color: #fff; z-index: 1;
   }
   .video-placeholder p { color: rgba(255,255,255,0.7); font-size: 13px; z-index: 1; }
 
   .tip-list { list-style: none; }
   .tip-list li {
-    display: flex;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-    line-height: 1.5;
+    display: flex; gap: 10px; padding: 10px 0;
+    border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5;
   }
   .tip-list li:last-child { border-bottom: none; }
   .tip-list li::before { content: '▸'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
 
   /* ===== SCENARIO CARDS ===== */
-  .scenario-card {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 14px;
-  }
+  .scenario-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
   .scenario-head {
-    background: #f5f4f0;
-    padding: 10px 16px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--navy);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    background: #f5f4f0; padding: 10px 16px; font-size: 12px; font-weight: 500;
+    color: var(--navy); display: flex; align-items: center; gap: 8px;
   }
   .scenario-body { padding: 14px 16px; }
   .scenario-body p { font-size: 13px; color: #3a3830; line-height: 1.6; margin-bottom: 12px; }
   .objection-quote {
-    background: #fff8ee;
-    border-left: 3px solid var(--gold);
-    border-radius: 0 8px 8px 0;
-    padding: 10px 14px;
-    font-size: 13px;
-    font-style: italic;
-    color: #5a4f38;
-    margin-bottom: 12px;
+    background: #fff8ee; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+    padding: 10px 14px; font-size: 13px; font-style: italic; color: #5a4f38; margin-bottom: 12px;
   }
   .response-area {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--navy);
-    resize: vertical;
-    min-height: 80px;
-    background: #fafaf8;
-    margin-bottom: 10px;
+    width: 100%; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 13px; font-family: 'DM Sans', sans-serif;
+    color: var(--navy); resize: vertical; min-height: 80px;
+    background: #fafaf8; margin-bottom: 10px;
   }
   .response-area:focus { outline: none; border-color: var(--gold); background: #fff; }
   .best-answer {
-    background: #e9f5ee;
-    border: 1px solid #b7dcc6;
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 12.5px;
-    color: #1f5e35;
-    display: none;
-    line-height: 1.6;
+    background: #e9f5ee; border: 1px solid #b7dcc6; border-radius: 8px;
+    padding: 12px 14px; font-size: 12.5px; color: #1f5e35; display: none; line-height: 1.6;
   }
   .best-answer.visible { display: block; }
   .best-answer strong { font-weight: 500; display: block; margin-bottom: 4px; }
 
   /* ===== CALL ASSESSMENT ===== */
-  .call-card {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 14px;
-  }
-  .call-head {
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .call-icon {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
+  .call-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+  .call-head { padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+  .call-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
   .call-icon.good { background: #e6f4ec; }
   .call-icon.bad { background: #fbeaea; }
-  .call-transcript {
-    padding: 14px 16px;
-    font-size: 12.5px;
-    line-height: 1.7;
-    color: #3a3830;
-    border-bottom: 1px solid var(--border);
-  }
+  .call-transcript { padding: 14px 16px; font-size: 12.5px; line-height: 1.7; color: #3a3830; border-bottom: 1px solid var(--border); }
   .call-line { margin-bottom: 6px; }
   .call-line .who { font-weight: 500; }
   .call-line.counselor .who { color: var(--navy2); }
   .call-line.student .who { color: #7a5a1e; }
 
   /* ===== QUIZ ===== */
-  .quiz-q {
-    margin-bottom: 18px;
-  }
+  .quiz-q { margin-bottom: 18px; }
   .quiz-q p { font-size: 13.5px; font-weight: 500; margin-bottom: 10px; }
   .quiz-options { display: flex; flex-direction: column; gap: 6px; }
   .quiz-option {
     display: flex; align-items: flex-start; gap: 10px;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.15s;
-    background: #fafaf8;
-    line-height: 1.5;
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 13px; cursor: pointer; transition: all 0.15s; background: #fafaf8; line-height: 1.5;
   }
   .quiz-option:hover { border-color: var(--gold); background: #fffbf3; }
   .quiz-option.selected { border-color: var(--gold); background: #fffbf3; }
   .quiz-option.correct { border-color: #2d7a45; background: #e9f5ee; color: #1a4a2a; }
   .quiz-option.wrong { border-color: var(--danger); background: #fbeaea; color: #7a1a1a; }
   .opt-letter {
-    width: 22px; height: 22px; min-width: 22px;
-    border-radius: 50%;
-    background: var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px;
-    font-weight: 600;
+    width: 22px; height: 22px; min-width: 22px; border-radius: 50%;
+    background: var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
   }
 
   /* ===== READINESS METER ===== */
   .readiness-card {
-    background: var(--navy);
-    border-radius: 16px;
-    padding: 24px;
-    text-align: center;
-    color: #fff;
-    margin-bottom: 16px;
+    background: var(--navy); border-radius: 16px; padding: 24px;
+    text-align: center; color: #fff; margin-bottom: 16px;
   }
   .readiness-card h3 { font-size: 14px; color: rgba(255,255,255,0.6); font-weight: 400; margin-bottom: 8px; }
   .score-big { font-family: 'DM Serif Display', serif; font-size: 56px; color: var(--gold-light); line-height: 1; }
   .score-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
-  .meter-bar {
-    height: 8px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 4px;
-    margin: 16px 0 8px;
-    overflow: hidden;
-  }
-  .meter-fill {
-    height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-light));
-    transition: width 1s ease;
-  }
-
-  .skill-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
+  .meter-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; margin: 16px 0 8px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 1s ease; }
+  .skill-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
   .skill-row:last-child { border-bottom: none; }
   .skill-name { flex: 1; }
-  .skill-bar-track {
-    width: 120px;
-    height: 5px;
-    background: #f0ede8;
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .skill-bar-fill {
-    height: 100%;
-    border-radius: 3px;
-    background: var(--gold);
-  }
+  .skill-bar-track { width: 120px; height: 5px; background: #f0ede8; border-radius: 3px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 3px; background: var(--gold); }
   .skill-pct { width: 36px; text-align: right; font-size: 12px; color: var(--muted); }
 
   /* ===== BUTTONS ===== */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    font-family: 'DM Sans', sans-serif;
-    cursor: pointer;
-    transition: all 0.15s;
-    border: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.15s; border: none;
   }
   .btn-primary { background: var(--navy); color: #fff; }
   .btn-primary:hover { background: var(--navy2); }
@@ -534,31 +561,18 @@
   .btn-gold:hover { background: #b5872f; }
   .btn-ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
   .btn-ghost:hover { background: #f5f4f0; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #8f2020; }
   .btn-sm { padding: 6px 14px; font-size: 12px; }
 
   .nav-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
   }
 
   /* ===== PRODUCT TRAINING ===== */
-  .module-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .module-tile {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
+  .module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .module-tile { border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: all 0.15s; }
   .module-tile:hover { border-color: var(--gold); transform: translateY(-1px); }
   .module-tile.locked { opacity: 0.5; cursor: default; pointer-events: none; }
   .module-icon { font-size: 24px; margin-bottom: 8px; }
@@ -568,22 +582,10 @@
 
   /* ===== FINAL ANALYSIS ===== */
   .final-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-  .final-metric {
-    background: #faf9f6;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-  }
+  .final-metric { background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
   .final-metric .num { font-size: 28px; font-family: 'DM Serif Display', serif; color: var(--navy); }
   .final-metric .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
-
-  .verdict-box {
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 16px;
-  }
+  .verdict-box { border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 16px; }
   .verdict-ready { background: #e9f5ee; border: 1px solid #b7dcc6; }
   .verdict-training { background: #fff8ee; border: 1px solid #f0d49a; }
   .verdict-box .icon { font-size: 32px; margin-bottom: 8px; }
@@ -591,52 +593,207 @@
   .verdict-box p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
   .checklist { list-style: none; }
-  .checklist li {
-    display: flex; gap: 10px;
-    padding: 9px 0;
-    font-size: 13px;
-    border-bottom: 1px solid var(--border);
-    align-items: flex-start;
-  }
+  .checklist li { display: flex; gap: 10px; padding: 9px 0; font-size: 13px; border-bottom: 1px solid var(--border); align-items: flex-start; }
   .checklist li:last-child { border-bottom: none; }
   .check-icon { flex-shrink: 0; margin-top: 1px; }
 
   /* ===== TABS ===== */
   .tabs { display: flex; gap: 4px; margin-bottom: 16px; }
   .tab-btn {
-    padding: 7px 16px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.15s;
+    padding: 7px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; border: 1px solid var(--border); background: transparent;
+    color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.15s;
   }
   .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
+
+  /* ===== PANELS ===== */
+  .panel { display: none; }
+  .panel.active { display: block; }
 
   /* ===== AI FEATURES ===== */
   .btn-ai { background: linear-gradient(135deg, #6b4c9a 0%, #4a2e70 100%); color: #fff; border: none; margin-bottom: 12px; }
   .btn-ai:hover { background: linear-gradient(135deg, #5a3d82 0%, #392157 100%); }
   .btn-ai:disabled { opacity: 0.7; cursor: not-allowed; }
   .ai-feedback-box {
-    margin-bottom: 14px;
-    padding: 14px;
-    background: #f8f6fb;
-    border: 1px solid #dcd3ea;
-    border-radius: 8px;
-    font-size: 13px;
-    color: #3b2c52;
-    line-height: 1.6;
+    margin-bottom: 14px; padding: 14px; background: #f8f6fb;
+    border: 1px solid #dcd3ea; border-radius: 8px; font-size: 13px;
+    color: #3b2c52; line-height: 1.6;
   }
+
+  /* ===== SAVE STATUS ===== */
+  .save-status {
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--navy); color: #fff;
+    padding: 10px 18px; border-radius: 10px;
+    font-size: 13px; display: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Scrollable table wrapper */
+  .table-wrap { overflow-x: auto; }
 </style>
 </head>
 <body>
+
+<!-- ===== SAVE STATUS TOAST ===== -->
+<div class="save-status" id="save-status">💾 Progress saved</div>
+
+<!-- ===================================================== -->
+<!--  LOGIN SCREEN                                         -->
+<!-- ===================================================== -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">W</div>
+    <h2>Welcome Back</h2>
+    <p>Sign in to access the West Mount Counselor Training Portal</p>
+
+    <div class="login-error" id="login-error"></div>
+    <div class="login-loading" id="login-loading">⏳ Verifying credentials…</div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="login-user" placeholder="Enter your username" autocomplete="username" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="Enter your password" autocomplete="current-password" />
+    </div>
+    <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:4px;" onclick="doLogin()">Sign In →</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<!--  ADMIN DASHBOARD                                      -->
+<!-- ===================================================== -->
+<div id="admin-screen">
+  <div class="admin-header">
+    <div class="admin-header-inner">
+      <div class="logo-badge" style="width:44px;height:44px;font-size:18px;border-radius:12px;">W</div>
+      <div style="flex:1;">
+        <div class="admin-header h1" style="font-family:'DM Serif Display',serif;font-size:19px;color:#fff;font-weight:400;">Admin Dashboard</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:2px;">West Mount Training Portal</div>
+      </div>
+      <span id="admin-user-badge" style="font-size:12px;color:rgba(255,255,255,0.7);margin-right:10px;"></span>
+      <button class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.25);" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('overview')">📊 Overview</button>
+      <button class="admin-tab" onclick="switchAdminTab('users')">👥 Users</button>
+      <button class="admin-tab" onclick="switchAdminTab('scores')">🏆 Scores</button>
+      <button class="admin-tab" onclick="switchAdminTab('export')">📥 Export</button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <div class="admin-panel active" id="atab-overview">
+      <div id="admin-stats" class="stat-grid">
+        <div class="stat-box"><div class="num" id="stat-total">—</div><div class="lbl">Total Staff</div></div>
+        <div class="stat-box"><div class="num" id="stat-active">—</div><div class="lbl">Started Training</div></div>
+        <div class="stat-box"><div class="num" id="stat-completed">—</div><div class="lbl">Completed</div></div>
+        <div class="stat-box"><div class="num" id="stat-avg">—</div><div class="lbl">Avg Quiz Score</div></div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <div><h3>All Staff Progress</h3><p>Latest training status per user</p></div>
+        </div>
+        <div class="admin-card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="data-table" id="overview-table">
+              <thead><tr><th>Name</th><th>Role</th><th>Steps Done</th><th>Quiz Score</th><th>Status</th><th>Last Active</th></tr></thead>
+              <tbody id="overview-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div class="admin-panel" id="atab-users">
+      <div class="admin-card">
+        <div class="admin-card-head"><div><h3>Add New User</h3><p>Only admins can create login credentials</p></div></div>
+        <div class="admin-card-body">
+          <div class="alert alert-success" id="add-success">✅ User added successfully!</div>
+          <div class="alert alert-error" id="add-error"></div>
+          <div class="inline-form">
+            <div class="form-group">
+              <label>Username (Email Address)</label>
+              <input type="email" id="new-username" placeholder="e.g. john@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="new-password" placeholder="Min. 6 characters" />
+            </div>
+            <div class="form-group" style="max-width:130px;">
+              <label>Role</label>
+              <select id="new-role" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:11px 10px;font-family:'DM Sans',sans-serif;font-size:14px;background:#fafaf8;color:var(--navy);">
+                <option value="staff">Staff</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div style="padding-bottom:0;">
+              <button class="btn btn-gold" id="add-user-btn" onclick="adminAddUser()" style="margin-top:18px;">+ Add &amp; Invite User</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head"><div><h3>All Users</h3><p>Manage staff credentials</p></div></div>
+        <div class="admin-card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="data-table" id="users-table">
+              <thead><tr><th>Email (Username)</th><th>Role</th><th>Added On</th><th>Invite Sent</th><th>Actions</th></tr></thead>
+              <tbody id="users-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORES TAB -->
+    <div class="admin-panel" id="atab-scores">
+      <div class="admin-card">
+        <div class="admin-card-head"><div><h3>Training Scores & Inputs</h3><p>All recorded responses and scores</p></div></div>
+        <div class="admin-card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>User</th><th>Step</th><th>Type</th><th>Score</th><th>Response</th><th>Timestamp</th></tr></thead>
+              <tbody id="scores-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPORT TAB -->
+    <div class="admin-panel" id="atab-export">
+      <div class="admin-card">
+        <div class="admin-card-head"><div><h3>Export Data</h3><p>Download reports as CSV</p></div></div>
+        <div class="admin-card-body">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6;">Export all training data for reporting and analysis. Files are generated from live Google Sheets data.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="exportCSV('users')">📥 Export Users List</button>
+            <button class="btn btn-primary" onclick="exportCSV('scores')">📥 Export All Scores</button>
+            <button class="btn btn-primary" onclick="exportCSV('summary')">📥 Export Summary Report</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<!--  TRAINING APP                                         -->
+<!-- ===================================================== -->
+<div id="training-app">
 
 <div class="header">
   <div class="header-inner">
@@ -645,12 +802,16 @@
       <h1>West Mount Counselor Training</h1>
       <p>Complete all 6 steps to become a certified call counselor</p>
     </div>
-    <div class="progress-pill">Step <span id="progress-text">1</span> of 6</div>
+    <div class="header-right">
+      <div class="progress-pill">Step <span id="progress-text">1</span> of 6</div>
+      <div class="user-pill" onclick="logout()" title="Click to sign out">
+        👤 <span id="header-username"></span> &nbsp;·&nbsp; Sign Out
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="layout">
-
   <div class="sidebar">
     <div class="sidebar-head">
       <span class="sidebar-head-text">Training Path</span>
@@ -658,50 +819,33 @@
     </div>
     <div class="step-item active" onclick="showStep(1)" id="nav-1">
       <div class="step-num active"><span class="num-text">1</span></div>
-      <div class="step-label">
-        <strong>Introduction</strong>
-        <small>West Mount overview</small>
-      </div>
+      <div class="step-label"><strong>Introduction</strong><small>West Mount overview</small></div>
     </div>
     <div class="step-item" onclick="handleStepNav(2)" id="nav-2">
       <div class="step-num locked"><span class="num-text">2</span></div>
-      <div class="step-label">
-        <strong>Communication</strong>
-        <small>Call pitching skills</small>
-      </div>
+      <div class="step-label"><strong>Communication</strong><small>Call pitching skills</small></div>
     </div>
     <div class="step-item" onclick="handleStepNav(3)" id="nav-3">
       <div class="step-num locked"><span class="num-text">3</span></div>
-      <div class="step-label">
-        <strong>Objection Handling</strong>
-        <small>Situation scenarios</small>
-      </div>
+      <div class="step-label"><strong>Objection Handling</strong><small>Situation scenarios</small></div>
     </div>
     <div class="step-item" onclick="handleStepNav(4)" id="nav-4">
       <div class="step-num locked"><span class="num-text">4</span></div>
-      <div class="step-label">
-        <strong>Call Assessment</strong>
-        <small>Good vs bad calls</small>
-      </div>
+      <div class="step-label"><strong>Call Assessment</strong><small>Good vs bad calls</small></div>
     </div>
     <div class="step-item" onclick="handleStepNav(5)" id="nav-5">
       <div class="step-num locked"><span class="num-text">5</span></div>
-      <div class="step-label">
-        <strong>Product Training</strong>
-        <small>Class → Mock call</small>
-      </div>
+      <div class="step-label"><strong>Product Training</strong><small>Class → Mock call</small></div>
     </div>
     <div class="step-item" onclick="handleStepNav(6)" id="nav-6">
       <div class="step-num locked"><span class="num-text">6</span></div>
-      <div class="step-label">
-        <strong>Final Analysis</strong>
-        <small>Readiness check</small>
-      </div>
+      <div class="step-label"><strong>Final Analysis</strong><small>Readiness check</small></div>
     </div>
   </div>
 
   <div class="main">
 
+    <!-- STEP 1 -->
     <div class="panel active" id="step-1">
       <div class="card">
         <div class="card-head">
@@ -774,6 +918,7 @@
       </div>
     </div>
 
+    <!-- STEP 2 -->
     <div class="panel" id="step-2">
       <div class="card">
         <div class="card-head">
@@ -789,6 +934,7 @@
             <button class="tab-btn active" onclick="switchTab(this,'comm','audio')">🎧 Audio</button>
             <button class="tab-btn" onclick="switchTab(this,'comm','framework')">🗺️ Framework</button>
             <button class="tab-btn" onclick="switchTab(this,'comm','tips')">💡 Tips</button>
+            <button class="tab-btn" onclick="switchTab(this,'comm','practice')">✍️ Practice</button>
             <button class="tab-btn" onclick="switchTab(this,'comm','assessment')">📝 Assessment</button>
           </div>
 
@@ -835,6 +981,14 @@
             </ul>
           </div>
 
+          <div class="tab-panel" id="comm-practice">
+            <p style="font-size:13px;color:#3a3830;margin-bottom:14px;line-height:1.6;">Practice writing a call opening using the CARE framework. A student named Arjun has enquired about an MBA in Ireland. Write your opening statement below.</p>
+            <div class="objection-quote" style="margin-bottom:14px;">Student: Arjun has filled a form asking about MBA programs in Ireland.</div>
+            <textarea class="response-area" id="step2-response" rows="4" placeholder="Write your opening statement here…" oninput="autoSaveInput('step2-response', 2, 'callOpening')"></textarea>
+            <button class="btn btn-ai" id="btn-eval-step2" onclick="evaluateStep2()">✨ Get AI Feedback</button>
+            <div class="ai-feedback-box" id="ai-feedback-step2" style="display:none;"></div>
+          </div>
+
           <div class="tab-panel" id="comm-assessment">
             <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
               <div style="font-size: 32px; margin-bottom: 12px;">📝</div>
@@ -855,6 +1009,7 @@
       </div>
     </div>
 
+    <!-- STEP 3 -->
     <div class="panel" id="step-3">
       <div class="card">
         <div class="card-head">
@@ -875,7 +1030,6 @@
               <a href="#" target="_blank" class="btn btn-ghost" style="text-decoration: none;">Go to Assessment ↗</a>
             </div>
           </div>
-
           <div class="nav-row">
             <button class="btn btn-ghost btn-sm" onclick="showStep(2)">← Back</button>
             <button class="btn btn-gold" onclick="completeStep(3)">Complete & Continue →</button>
@@ -884,6 +1038,7 @@
       </div>
     </div>
 
+    <!-- STEP 4 -->
     <div class="panel" id="step-4">
       <div class="card">
         <div class="card-head">
@@ -920,10 +1075,34 @@
           </div>
 
           <div class="tab-panel" id="call-quiz">
-            <div style="background: #faf9f6; border: 1px solid var(--border); border-radius: 12px; padding: 36px 20px; text-align: center;">
-              <div style="font-size: 32px; margin-bottom: 12px;">📝</div>
-              <h3 style="font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 16px;">Call Assessment Review</h3>
-              <a href="#" target="_blank" class="btn btn-primary" style="text-decoration: none;">📝 Review the calls ↗</a>
+            <div id="quiz-form">
+              <div class="quiz-q">
+                <p>Q1 · In the Good Call, how did the counselor establish rapport in the first 30 seconds?</p>
+                <div class="quiz-options">
+                  <div class="quiz-option" onclick="selectOpt(this,'q1','A')"><div class="opt-letter">A</div>Used the student's name and asked if it was a good time to talk</div>
+                  <div class="quiz-option" onclick="selectOpt(this,'q1','B')"><div class="opt-letter">B</div>Immediately described all available programs</div>
+                  <div class="quiz-option" onclick="selectOpt(this,'q1','C')"><div class="opt-letter">C</div>Asked the student to call back at a better time</div>
+                </div>
+              </div>
+              <div class="quiz-q">
+                <p>Q2 · What was the primary failure in the Bad Call?</p>
+                <div class="quiz-options">
+                  <div class="quiz-option" onclick="selectOpt(this,'q2','A')"><div class="opt-letter">A</div>The counselor pitched products without understanding the student's needs</div>
+                  <div class="quiz-option" onclick="selectOpt(this,'q2','B')"><div class="opt-letter">B</div>The call was too short</div>
+                  <div class="quiz-option" onclick="selectOpt(this,'q2','C')"><div class="opt-letter">C</div>The counselor used the student's name too often</div>
+                </div>
+              </div>
+              <button class="btn btn-gold" onclick="submitQuiz()">Submit Quiz →</button>
+            </div>
+
+            <div id="quiz-result" style="display:none;">
+              <div class="readiness-card">
+                <h3>Quiz Score</h3>
+                <div class="score-big" id="quiz-score-display">0/2</div>
+                <div class="score-label" id="quiz-score-label"></div>
+                <div class="meter-bar"><div class="meter-fill" id="quiz-meter" style="width:0%"></div></div>
+              </div>
+              <div class="info-banner" id="quiz-feedback" style="margin-top:0;"></div>
             </div>
           </div>
         </div>
@@ -938,6 +1117,7 @@
       </div>
     </div>
 
+    <!-- STEP 5 -->
     <div class="panel" id="step-5">
       <div class="card">
         <div class="card-head">
@@ -955,7 +1135,6 @@
               <span><strong>Communication skills: Ready.</strong> Proceed with full product modules.</span>
             </div>
             <div class="module-grid">
-              <!-- Ireland -->
               <div class="module-tile" style="display: flex; flex-direction: column;">
                 <div class="module-icon">🇮🇪</div>
                 <h4>Ireland</h4>
@@ -965,8 +1144,6 @@
                   <a href="#" target="_blank" class="btn btn-ghost btn-sm" style="justify-content: center; text-decoration: none;">📝 Assessment</a>
                 </div>
               </div>
-              
-              <!-- UK -->
               <div class="module-tile" style="display: flex; flex-direction: column;">
                 <div class="module-icon">🇬🇧</div>
                 <h4>UK</h4>
@@ -976,8 +1153,6 @@
                   <a href="#" target="_blank" class="btn btn-ghost btn-sm" style="justify-content: center; text-decoration: none;">📝 Assessment</a>
                 </div>
               </div>
-
-              <!-- Australia -->
               <div class="module-tile" style="display: flex; flex-direction: column;">
                 <div class="module-icon">🇦🇺</div>
                 <h4>Australia</h4>
@@ -987,8 +1162,6 @@
                   <a href="#" target="_blank" class="btn btn-ghost btn-sm" style="justify-content: center; text-decoration: none;">📝 Assessment</a>
                 </div>
               </div>
-
-              <!-- Austria -->
               <div class="module-tile" style="display: flex; flex-direction: column;">
                 <div class="module-icon">🇦🇹</div>
                 <h4>Austria</h4>
@@ -1017,6 +1190,7 @@
       </div>
     </div>
 
+    <!-- STEP 6 -->
     <div class="panel" id="step-6">
       <div class="card">
         <div class="card-head">
@@ -1032,13 +1206,11 @@
             <h3 style="color:var(--success);">Congratulations!</h3>
             <p>You have successfully completed the training. Get started with the counseling!</p>
           </div>
-
           <div class="verdict-box verdict-training" id="verdict-training" style="display:none;">
             <div class="icon">📖</div>
             <h3 style="color:#9a6c10;">Additional Training Recommended</h3>
             <p>We recommend revisiting the Product Knowledge modules.</p>
           </div>
-
           <div class="nav-row">
             <button class="btn btn-ghost btn-sm" onclick="showStep(5)">← Back</button>
             <div style="display: flex; align-items: center; gap: 12px;">
@@ -1050,194 +1222,664 @@
       </div>
     </div>
 
-  </div></div><script>
-  let currentStep = 1;
-  let completedSteps = new Set();
-  let quizAnswers = {};
-  const correctAnswers = { q1: 'A', q2: 'A' };
+  </div>
+</div>
+</div><!-- end #training-app -->
 
-  function toggleSidebar() {
-    document.querySelector('.layout').classList.toggle('collapsed');
+<script>
+// ============================================================
+//  CONFIGURATION
+//  When served from Apps Script, the portal calls itself.
+//  The URL is automatically detected — nothing to change here.
+// ============================================================
+const SCRIPT_URL = (function() {
+  const loc = window.location.href;
+  // If served from Apps Script (/exec), use current URL as API endpoint
+  if (loc.includes('script.google.com') || loc.includes('/exec')) {
+    return loc.split('?')[0];
+  }
+  // Fallback for local testing — replace with your Apps Script URL
+  return 'https://script.google.com/macros/s/AKfycbwmALrpeasWwGoOq1fi8n9_RnLBqt_2d5jtHwiJb-Knz0WCcmqdJi77L14mNeNbe8BSHg/exec';
+})();
+
+// ============================================================
+//  SESSION STATE
+// ============================================================
+let currentUser = null; // { username, role }
+let currentStep = 1;
+let completedSteps = new Set();
+let quizAnswers = {};
+const correctAnswers = { q1: 'A', q2: 'A' };
+let autoSaveTimer = {};
+let allTrainingData = []; // cached for admin
+
+// ============================================================
+//  API CALL — plain fetch()
+//  Works perfectly when portal is served from Apps Script URL
+// ============================================================
+async function apiCall(payload) {
+  const url = SCRIPT_URL + '?payload=' + encodeURIComponent(JSON.stringify(payload));
+  const res  = await fetch(url);
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch(e) {
+    console.error('Bad response:', text);
+    throw new Error('Server returned an unexpected response.');
+  }
+}
+
+// ============================================================
+//  LOGIN
+// ============================================================
+async function doLogin() {
+  const username = document.getElementById('login-user').value.trim();
+  const password = document.getElementById('login-pass').value;
+  const errEl    = document.getElementById('login-error');
+  const loadEl   = document.getElementById('login-loading');
+
+  errEl.style.display = 'none';
+
+  if (!username || !password) {
+    errEl.textContent = 'Please enter your username and password.';
+    errEl.style.display = 'block';
+    return;
   }
 
-  function showStep(n) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.step-item').forEach(el => el.classList.remove('active'));
-    document.getElementById('step-' + n).classList.add('active');
-    document.getElementById('nav-' + n).classList.add('active');
-    document.getElementById('progress-text').textContent = n;
-    currentStep = n;
-    window.scrollTo(0,0);
-  }
+  loadEl.style.display = 'block';
 
-  function handleStepNav(n) {
-    if (completedSteps.has(n-1) || n === 1) {
-        showStep(n);
-    }
-  }
+  try {
+    const data = await apiCall({ action: 'login', username, password });
+    loadEl.style.display = 'none';
 
-  function completeStep(n) {
-    completedSteps.add(n);
-    const numEl = document.querySelector('#nav-' + n + ' .step-num');
-    numEl.className = 'step-num complete';
-    numEl.innerHTML = '<span class="num-text"></span>';
-    const next = n + 1;
-    if (next <= 6) {
-      const nextNum = document.querySelector('#nav-' + next + ' .step-num');
-      if (nextNum.classList.contains('locked')) {
-        nextNum.className = 'step-num active';
+    if (data.success) {
+      currentUser = { username: data.username, role: data.role };
+      document.getElementById('login-screen').classList.add('hidden');
+
+      if (data.role === 'admin') {
+        launchAdmin();
+      } else {
+        launchTraining();
       }
-      showStep(next);
-    }
-  }
-
-  function switchTab(btn, group, panel) {
-    const parent = btn.closest('.card-body');
-    parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(group + '-' + panel).classList.add('active');
-  }
-
-  function toggleAnswer(btn) {
-    const ans = btn.nextElementSibling;
-    if (ans.classList.contains('visible')) {
-      ans.classList.remove('visible');
-      btn.textContent = 'Show Best Response ↓';
     } else {
-      ans.classList.add('visible');
-      btn.textContent = 'Hide Response ↑';
+      errEl.textContent = data.error || 'Login failed. Please try again.';
+      errEl.style.display = 'block';
     }
+  } catch (e) {
+    loadEl.style.display = 'none';
+    errEl.textContent = '⚠️ Cannot connect to server. Please check your internet connection.';
+    errEl.style.display = 'block';
   }
+}
 
-  function selectOpt(el, question, answer) {
-    const parent = el.closest('.quiz-options');
-    parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
-    el.classList.add('selected');
-    quizAnswers[question] = answer;
+// Allow pressing Enter to log in
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !document.getElementById('login-screen').classList.contains('hidden')) {
+    doLogin();
   }
+});
 
-  function submitQuiz() {
-    let score = 0;
-    let total = 2;
-    ['q1','q2'].forEach(q => {
-      if (quizAnswers[q] === correctAnswers[q]) score++;
-    });
+// ============================================================
+//  LOGOUT
+// ============================================================
+function logout() {
+  currentUser = null;
+  completedSteps = new Set();
+  quizAnswers = {};
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('training-app').classList.remove('visible');
+  document.getElementById('admin-screen').classList.remove('visible');
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+}
 
-    document.getElementById('quiz-form').style.display = 'none';
-    const result = document.getElementById('quiz-result');
-    result.style.display = 'block';
+// ============================================================
+//  LAUNCH TRAINING (staff)
+// ============================================================
+async function launchTraining() {
+  document.getElementById('training-app').classList.add('visible');
+  document.getElementById('header-username').textContent = currentUser.username;
+  await loadUserProgress();
+}
 
-    document.getElementById('quiz-score-display').textContent = score + '/' + total;
-    const pct = Math.round(score / total * 100);
-    document.getElementById('quiz-meter').style.width = pct + '%';
+async function loadUserProgress() {
+  try {
+    const data = await apiCall({ action: 'getProgress', username: currentUser.username });
+    if (data.success && data.data.length > 0) {
+      data.data.forEach(row => {
+        if (row.dataType === 'stepComplete') {
+          const step = parseInt(row.step);
+          if (step && step <= 6) {
+            completedSteps.add(step);
+            const numEl = document.querySelector('#nav-' + step + ' .step-num');
+            if (numEl) {
+              numEl.className = 'step-num complete';
+              numEl.innerHTML = '<span class="num-text"></span>';
+            }
+          }
+        }
+        if (row.dataType === 'callOpening' && row.content) {
+          const el = document.getElementById('step2-response');
+          if (el) el.value = row.content;
+        }
+        if (row.dataType === 'quizScore') {
+          const score = parseInt(row.score);
+          if (!isNaN(score)) {
+            // Restore quiz state
+            const pct = Math.round(score / 2 * 100);
+            document.getElementById('quiz-form').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'block';
+            document.getElementById('quiz-score-display').textContent = score + '/2';
+            document.getElementById('quiz-meter').style.width = pct + '%';
+            const labels = ['Needs review', 'Keep working', 'Perfect score!'];
+            document.getElementById('quiz-score-label').textContent = labels[score] || labels[0];
 
-    const labels = ['Needs review', 'Keep working', 'Perfect score!'];
-    document.getElementById('quiz-score-label').textContent = labels[score] || labels[0];
-
-    let feedback = score === total ? '✅ Great work! Proceed to Step 5.' : '⚠️ Review the Good vs Bad call differences again.';
-    document.getElementById('quiz-feedback').textContent = feedback;
-
-    // Adaptive Step 5
-    if (score === total) {
-      document.getElementById('comm-ready-path').style.display = 'block';
-      document.getElementById('comm-training-path').style.display = 'none';
-      document.getElementById('verdict-ready').style.display = 'block';
-      document.getElementById('verdict-training').style.display = 'none';
-    } else {
-      document.getElementById('comm-ready-path').style.display = 'none';
-      document.getElementById('comm-training-path').style.display = 'block';
-      document.getElementById('verdict-ready').style.display = 'none';
-      document.getElementById('verdict-training').style.display = 'block';
-    }
-  }
-
-  // ===== GEMINI API INTEGRATION =====
-  const apiKey = ""; // Provided by environment
-
-  async function fetchWithRetry(url, options, retries = 5) {
-    const delays = [1000, 2000, 4000, 8000, 16000];
-    for (let i = 0; i < retries; i++) {
-      try {
-        const response = await fetch(url, options);
-        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        return await response.json();
-      } catch (e) {
-        if (i === retries - 1) throw e;
-        await new Promise(res => setTimeout(res, delays[i]));
-      }
-    }
-  }
-
-  async function callGemini(prompt) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-    const payload = {
-      contents: [{ parts: [{ text: prompt }] }],
-      systemInstruction: { parts: [{ text: "You are an expert counselor trainer for West Mount Study Abroad. Keep feedback concise, supportive, and practical (2-3 sentences max). Use formatting like bolding for emphasis. Directly evaluate the trainee's response." }] }
-    };
-    
-    try {
-      const data = await fetchWithRetry(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+            if (score === 2) {
+              document.getElementById('comm-ready-path').style.display = 'block';
+              document.getElementById('comm-training-path').style.display = 'none';
+              document.getElementById('verdict-ready').style.display = 'block';
+              document.getElementById('verdict-training').style.display = 'none';
+            } else {
+              document.getElementById('comm-ready-path').style.display = 'none';
+              document.getElementById('comm-training-path').style.display = 'block';
+              document.getElementById('verdict-ready').style.display = 'none';
+              document.getElementById('verdict-training').style.display = 'block';
+            }
+          }
+        }
       });
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || "No feedback generated.";
-    } catch (error) {
-      console.error("Gemini API Error:", error);
-      return "⚠️ Could not connect to AI trainer. Please try again later.";
+
+      // unlock steps
+      completedSteps.forEach(step => {
+        const next = step + 1;
+        if (next <= 6) {
+          const nextNum = document.querySelector('#nav-' + next + ' .step-num');
+          if (nextNum && nextNum.classList.contains('locked')) {
+            nextNum.className = 'step-num active';
+          }
+        }
+      });
+
+      // jump to highest completed + 1
+      const maxDone = Math.max(...completedSteps, 0);
+      const goTo = Math.min(maxDone + 1, 6);
+      if (goTo > 1) showStep(goTo);
     }
+  } catch(e) {
+    console.warn('Could not load progress:', e);
+  }
+}
+
+// ============================================================
+//  SAVE PROGRESS
+// ============================================================
+async function saveToSheet(step, dataType, content, score) {
+  try {
+    await apiCall({
+      action: 'saveProgress',
+      username: currentUser.username,
+      step: String(step),
+      dataType,
+      content: content || '',
+      score: score !== undefined ? score : ''
+    });
+    showSaveToast();
+  } catch(e) {
+    console.warn('Save failed:', e);
+  }
+}
+
+function showSaveToast() {
+  const el = document.getElementById('save-status');
+  el.style.display = 'block';
+  clearTimeout(showSaveToast._timer);
+  showSaveToast._timer = setTimeout(() => { el.style.display = 'none'; }, 2500);
+}
+
+function autoSaveInput(inputId, step, dataType) {
+  clearTimeout(autoSaveTimer[inputId]);
+  autoSaveTimer[inputId] = setTimeout(() => {
+    const val = document.getElementById(inputId)?.value || '';
+    saveToSheet(step, dataType, val);
+  }, 1500);
+}
+
+// ============================================================
+//  TRAINING NAVIGATION
+// ============================================================
+function toggleSidebar() {
+  document.querySelector('.layout').classList.toggle('collapsed');
+}
+
+function showStep(n) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  document.getElementById('nav-' + n).classList.add('active');
+  document.getElementById('progress-text').textContent = n;
+  currentStep = n;
+  window.scrollTo(0, 0);
+}
+
+function handleStepNav(n) {
+  if (completedSteps.has(n - 1) || n === 1) showStep(n);
+}
+
+function completeStep(n) {
+  completedSteps.add(n);
+  const numEl = document.querySelector('#nav-' + n + ' .step-num');
+  numEl.className = 'step-num complete';
+  numEl.innerHTML = '<span class="num-text"></span>';
+  const next = n + 1;
+  if (next <= 6) {
+    const nextNum = document.querySelector('#nav-' + next + ' .step-num');
+    if (nextNum && nextNum.classList.contains('locked')) nextNum.className = 'step-num active';
+    showStep(next);
+  }
+  saveToSheet(n, 'stepComplete', 'true', '');
+}
+
+function switchTab(btn, group, panel) {
+  const parent = btn.closest('.card-body');
+  parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(group + '-' + panel).classList.add('active');
+}
+
+function toggleAnswer(btn) {
+  const ans = btn.nextElementSibling;
+  if (ans.classList.contains('visible')) {
+    ans.classList.remove('visible');
+    btn.textContent = 'Show Best Response ↓';
+  } else {
+    ans.classList.add('visible');
+    btn.textContent = 'Hide Response ↑';
+  }
+}
+
+function selectOpt(el, question, answer) {
+  const parent = el.closest('.quiz-options');
+  parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  quizAnswers[question] = answer;
+}
+
+function submitQuiz() {
+  let score = 0;
+  ['q1','q2'].forEach(q => { if (quizAnswers[q] === correctAnswers[q]) score++; });
+
+  document.getElementById('quiz-form').style.display = 'none';
+  const result = document.getElementById('quiz-result');
+  result.style.display = 'block';
+  document.getElementById('quiz-score-display').textContent = score + '/2';
+  const pct = Math.round(score / 2 * 100);
+  document.getElementById('quiz-meter').style.width = pct + '%';
+  const labels = ['Needs review', 'Keep working', 'Perfect score!'];
+  document.getElementById('quiz-score-label').textContent = labels[score] || labels[0];
+  let feedback = score === 2 ? '✅ Great work! Proceed to Step 5.' : '⚠️ Review the Good vs Bad call differences again.';
+  document.getElementById('quiz-feedback').textContent = feedback;
+
+  if (score === 2) {
+    document.getElementById('comm-ready-path').style.display = 'block';
+    document.getElementById('comm-training-path').style.display = 'none';
+    document.getElementById('verdict-ready').style.display = 'block';
+    document.getElementById('verdict-training').style.display = 'none';
+  } else {
+    document.getElementById('comm-ready-path').style.display = 'none';
+    document.getElementById('comm-training-path').style.display = 'block';
+    document.getElementById('verdict-ready').style.display = 'none';
+    document.getElementById('verdict-training').style.display = 'block';
   }
 
-  async function evaluateStep2() {
-    const text = document.getElementById('step2-response').value;
-    const box = document.getElementById('ai-feedback-step2');
-    
-    if(!text.trim()) {
-      box.style.display = 'block';
-      box.innerHTML = "<span style='color:var(--danger);'>Please type a call opening first so I can evaluate it!</span>";
-      return;
+  // Save quiz score
+  saveToSheet(4, 'quizScore', JSON.stringify(quizAnswers), score);
+}
+
+// ============================================================
+//  AI FEEDBACK (Gemini)
+// ============================================================
+const apiKey = "";
+
+async function fetchWithRetry(url, options, retries = 5) {
+  const delays = [1000, 2000, 4000, 8000, 16000];
+  for (let i = 0; i < retries; i++) {
+    try {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      return await response.json();
+    } catch (e) {
+      if (i === retries - 1) throw e;
+      await new Promise(res => setTimeout(res, delays[i]));
     }
-    
-    const btn = document.getElementById('btn-eval-step2');
-    btn.disabled = true;
-    btn.innerHTML = "✨ Analyzing...";
+  }
+}
+
+async function callGemini(prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+  const payload = {
+    contents: [{ parts: [{ text: prompt }] }],
+    systemInstruction: { parts: [{ text: "You are an expert counselor trainer for West Mount Study Abroad. Keep feedback concise, supportive, and practical (2-3 sentences max). Use formatting like bolding for emphasis. Directly evaluate the trainee's response." }] }
+  };
+  try {
+    const data = await fetchWithRetry(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No feedback generated.";
+  } catch (error) {
+    return "⚠️ Could not connect to AI trainer. Please try again later.";
+  }
+}
+
+async function evaluateStep2() {
+  const text = document.getElementById('step2-response').value;
+  const box  = document.getElementById('ai-feedback-step2');
+  if (!text.trim()) {
     box.style.display = 'block';
-    box.innerHTML = "<i>AI Trainer is evaluating your opening...</i>";
-    
-    const prompt = `A trainee wrote this opening statement for a call with a student inquiring about an MBA program:\n\n"${text}"\n\nEvaluate this opening statement based on the CARE framework (Connect, Assess). Did they introduce themselves? Did they ask permission to talk? Are they empathetic? Provide constructive feedback.`;
-    
-    const feedback = await callGemini(prompt);
-    box.innerHTML = `<strong>✨ AI Trainer Feedback:</strong><br>${feedback.replace(/\n/g, '<br>')}`;
-    
-    btn.disabled = false;
-    btn.innerHTML = "✨ Get AI Feedback";
+    box.innerHTML = "<span style='color:var(--danger);'>Please type a call opening first so I can evaluate it!</span>";
+    return;
+  }
+  const btn = document.getElementById('btn-eval-step2');
+  btn.disabled = true;
+  btn.innerHTML = "✨ Analyzing...";
+  box.style.display = 'block';
+  box.innerHTML = "<i>AI Trainer is evaluating your opening...</i>";
+  const prompt = `A trainee wrote this opening statement for a call with a student inquiring about an MBA program:\n\n"${text}"\n\nEvaluate this opening statement based on the CARE framework (Connect, Assess). Did they introduce themselves? Did they ask permission to talk? Are they empathetic? Provide constructive feedback.`;
+  const feedback = await callGemini(prompt);
+  box.innerHTML = `<strong>✨ AI Trainer Feedback:</strong><br>${feedback.replace(/\n/g,'<br>')}`;
+  btn.disabled = false;
+  btn.innerHTML = "✨ Get AI Feedback";
+
+  // Save the text input
+  saveToSheet(2, 'callOpening', text);
+}
+
+// ============================================================
+//  LAUNCH ADMIN DASHBOARD
+// ============================================================
+async function launchAdmin() {
+  document.getElementById('admin-screen').classList.add('visible');
+  document.getElementById('admin-user-badge').textContent = '👤 ' + currentUser.username;
+  await adminLoadAll();
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('atab-' + tab).classList.add('active');
+}
+
+async function adminLoadAll() {
+  await Promise.all([adminLoadUsers(), adminLoadTrainingData()]);
+}
+
+// ─── Users ───────────────────────────────────────────────────
+async function adminLoadUsers() {
+  try {
+    const data = await apiCall({
+      action: 'adminGetUsers',
+      adminUser: currentUser.username,
+      adminPass: document.getElementById('login-pass').value
+    });
+    if (!data.success) return;
+    renderUsersTable(data.users);
+    document.getElementById('stat-total').textContent = data.users.filter(u => u.role !== 'admin').length;
+  } catch(e) { console.warn(e); }
+}
+
+// We cache the admin password for session re-use
+let _adminPassCache = '';
+function cacheAdminPass(p) { _adminPassCache = p; }
+
+// Re-collect password at login time
+const _origDoLogin = doLogin;
+
+function renderUsersTable(users) {
+  const tbody = document.getElementById('users-tbody');
+  if (!users || users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:24px;">No users found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td><strong>${u.username}</strong></td>
+      <td><span class="badge ${u.role === 'admin' ? 'badge-blue' : 'badge-gray'}">${u.role}</span></td>
+      <td style="color:var(--muted);font-size:12px;">${u.createdAt ? new Date(u.createdAt).toLocaleDateString('en-IN') : '—'}</td>
+      <td style="font-size:12px;">${u.inviteSent && u.inviteSent !== 'N/A' && u.inviteSent !== 'Sending...'
+        ? `<span style="color:var(--success);">✅ ${u.inviteSent}</span>`
+        : u.inviteSent === 'N/A' ? '<span style="color:var(--muted);">N/A</span>'
+        : `<span style="color:var(--danger);">⚠️ ${u.inviteSent || '—'}</span>`}</td>
+      <td style="display:flex;gap:8px;">
+        ${u.role !== 'admin' ? `
+          <button class="btn btn-ghost btn-sm" onclick="adminResetUser('${u.username}')">🔄 Reset</button>
+          <button class="btn btn-danger btn-sm" onclick="adminDeleteUser('${u.username}')">🗑 Delete</button>
+        ` : '<span style="font-size:12px;color:var(--muted);">Protected</span>'}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+async function adminAddUser() {
+  const username = document.getElementById('new-username').value.trim();
+  const password = document.getElementById('new-password').value;
+  const role     = document.getElementById('new-role').value;
+  const success  = document.getElementById('add-success');
+  const error    = document.getElementById('add-error');
+  const addBtn   = document.getElementById('add-user-btn');
+  success.style.display = 'none'; error.style.display = 'none';
+
+  // Frontend validation
+  if (!username || !password) {
+    error.textContent = 'Username (email) and password are required.';
+    error.style.display = 'block'; return;
+  }
+  if (!isValidEmail(username)) {
+    error.textContent = '⚠️ Username must be a valid email address (e.g. john@gmail.com)';
+    error.style.display = 'block';
+    document.getElementById('new-username').focus(); return;
+  }
+  if (password.length < 6) {
+    error.textContent = '⚠️ Password must be at least 6 characters.';
+    error.style.display = 'block'; return;
   }
 
-  async function evaluateScenario(inputId, context, objection, feedbackId, btn) {
-    const text = document.getElementById(inputId).value;
-    const box = document.getElementById(feedbackId);
-    
-    if(!text.trim()) {
-      box.style.display = 'block';
-      box.innerHTML = "<span style='color:var(--danger);'>Please type your response first so I can evaluate it!</span>";
-      return;
+  // Show loading state
+  addBtn.disabled = true;
+  addBtn.textContent = '⏳ Adding & Sending Email...';
+
+  try {
+    const data = await apiCall({
+      action: 'adminAddUser',
+      adminUser: currentUser.username,
+      adminPass: _adminPassCache,
+      newUsername: username,
+      newPassword: password,
+      newRole: role
+    });
+    if (data.success) {
+      success.innerHTML = data.emailSent
+        ? `✅ User <strong>${username}</strong> added successfully! Invitation email sent to their inbox.`
+        : `✅ User <strong>${username}</strong> added, but email failed to send: ${data.emailStatus}`;
+      success.style.display = 'block';
+      document.getElementById('new-username').value = '';
+      document.getElementById('new-password').value = '';
+      await adminLoadUsers();
+    } else {
+      error.textContent = data.error || 'Failed to add user.';
+      error.style.display = 'block';
     }
-    
-    const originalBtnText = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = "✨ Evaluating...";
-    box.style.display = 'block';
-    box.innerHTML = "<i>AI Trainer is analyzing your response...</i>";
-    
-    const prompt = `Context: ${context}\nStudent Objection: "${objection}"\nTrainee Response: "${text}"\n\nEvaluate the trainee's response. Did they validate the concern instead of arguing? Did they pivot to value or establish a firm next step? Give a brief evaluation and a score out of 10.`;
-    
-    const feedback = await callGemini(prompt);
-    box.innerHTML = `<strong>✨ AI Evaluation:</strong><br>${feedback.replace(/\n/g, '<br>')}`;
-    
-    btn.disabled = false;
-    btn.innerHTML = originalBtnText;
+  } catch(e) {
+    error.textContent = 'Server error. Please try again.';
+    error.style.display = 'block';
+  } finally {
+    addBtn.disabled = false;
+    addBtn.textContent = '+ Add & Invite User';
   }
+}
+
+async function adminDeleteUser(username) {
+  if (!confirm(`Delete user "${username}"? This cannot be undone.`)) return;
+  try {
+    const data = await apiCall({
+      action: 'adminDeleteUser',
+      adminUser: currentUser.username,
+      adminPass: _adminPassCache,
+      targetUsername: username
+    });
+    if (data.success) await adminLoadUsers();
+    else alert(data.error || 'Could not delete user.');
+  } catch(e) { alert('Server error.'); }
+}
+
+async function adminResetUser(username) {
+  if (!confirm(`Reset all training progress for "${username}"?`)) return;
+  try {
+    const data = await apiCall({
+      action: 'adminResetUser',
+      adminUser: currentUser.username,
+      adminPass: _adminPassCache,
+      targetUsername: username
+    });
+    if (data.success) {
+      alert(`Progress reset for ${username}.`);
+      await adminLoadTrainingData();
+    } else alert(data.error || 'Could not reset.');
+  } catch(e) { alert('Server error.'); }
+}
+
+// ─── Training Data ────────────────────────────────────────────
+async function adminLoadTrainingData() {
+  try {
+    const data = await apiCall({
+      action: 'adminGetAll',
+      adminUser: currentUser.username,
+      adminPass: _adminPassCache
+    });
+    if (!data.success) return;
+    allTrainingData = data.data;
+    renderOverview(data.data);
+    renderScoresTable(data.data);
+  } catch(e) { console.warn(e); }
+}
+
+function renderOverview(rows) {
+  // Per-user summary
+  const byUser = {};
+  rows.forEach(r => {
+    if (!byUser[r.username]) byUser[r.username] = { steps: new Set(), scores: [], lastActive: '' };
+    if (r.dataType === 'stepComplete') byUser[r.username].steps.add(r.step);
+    if (r.dataType === 'quizScore') byUser[r.username].scores.push(Number(r.score));
+    if (r.timestamp > byUser[r.username].lastActive) byUser[r.username].lastActive = r.timestamp;
+  });
+
+  const users = Object.keys(byUser);
+  const started   = users.filter(u => byUser[u].steps.size > 0).length;
+  const completed = users.filter(u => byUser[u].steps.size >= 6).length;
+  const allScores = rows.filter(r => r.dataType === 'quizScore').map(r => Number(r.score));
+  const avgScore  = allScores.length ? Math.round(allScores.reduce((a,b)=>a+b,0)/allScores.length*100/2) + '%' : '—';
+
+  document.getElementById('stat-active').textContent    = started;
+  document.getElementById('stat-completed').textContent = completed;
+  document.getElementById('stat-avg').textContent       = avgScore;
+
+  const tbody = document.getElementById('overview-tbody');
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No training data yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = users.map(u => {
+    const ud = byUser[u];
+    const stepsCount = ud.steps.size;
+    const score = ud.scores.length ? ud.scores[ud.scores.length - 1] : null;
+    const pct   = score !== null ? Math.round(score / 2 * 100) : null;
+    const status = stepsCount >= 6 ? '<span class="badge badge-green">✅ Completed</span>'
+                 : stepsCount > 0  ? '<span class="badge badge-gold">🔄 In Progress</span>'
+                 : '<span class="badge badge-gray">Not Started</span>';
+    const lastDate = ud.lastActive ? new Date(ud.lastActive).toLocaleDateString('en-IN') : '—';
+    return `
+      <tr>
+        <td><strong>${u}</strong></td>
+        <td><span class="badge badge-gray">staff</span></td>
+        <td>${stepsCount} / 6</td>
+        <td>
+          ${pct !== null
+            ? `<div class="score-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div><span>${score}/2</span></div>`
+            : '<span style="color:var(--muted);font-size:12px;">—</span>'}
+        </td>
+        <td>${status}</td>
+        <td style="color:var(--muted);font-size:12px;">${lastDate}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderScoresTable(rows) {
+  const tbody = document.getElementById('scores-tbody');
+  const filtered = rows.filter(r => r.dataType !== 'stepComplete');
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No responses recorded yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(r => `
+    <tr>
+      <td><strong>${r.username}</strong></td>
+      <td>Step ${r.step}</td>
+      <td><span class="badge badge-gray">${r.dataType}</span></td>
+      <td>${r.score !== '' && r.score !== undefined ? `<strong>${r.score}</strong>` : '—'}</td>
+      <td style="font-size:12px;color:#3a3830;max-width:260px;word-break:break-word;">${r.content ? r.content.substring(0, 120) + (r.content.length > 120 ? '…' : '') : '—'}</td>
+      <td style="color:var(--muted);font-size:12px;">${r.timestamp ? new Date(r.timestamp).toLocaleString('en-IN') : '—'}</td>
+    </tr>
+  `).join('');
+}
+
+// ─── Export CSV ───────────────────────────────────────────────
+function exportCSV(type) {
+  let csv = '';
+  let filename = '';
+
+  if (type === 'scores') {
+    filename = 'WM_Training_Scores.csv';
+    csv = 'Username,Step,Type,Score,Response,Timestamp\n';
+    allTrainingData.forEach(r => {
+      csv += `"${r.username}","${r.step}","${r.dataType}","${r.score}","${String(r.content||'').replace(/"/g,'""')}","${r.timestamp}"\n`;
+    });
+  } else if (type === 'summary') {
+    filename = 'WM_Training_Summary.csv';
+    const byUser = {};
+    allTrainingData.forEach(r => {
+      if (!byUser[r.username]) byUser[r.username] = { steps: new Set(), quizScore: '', lastActive: '' };
+      if (r.dataType === 'stepComplete') byUser[r.username].steps.add(r.step);
+      if (r.dataType === 'quizScore') byUser[r.username].quizScore = r.score;
+      if (r.timestamp > byUser[r.username].lastActive) byUser[r.username].lastActive = r.timestamp;
+    });
+    csv = 'Username,Steps Completed,Quiz Score,Status,Last Active\n';
+    Object.keys(byUser).forEach(u => {
+      const ud = byUser[u];
+      const status = ud.steps.size >= 6 ? 'Completed' : ud.steps.size > 0 ? 'In Progress' : 'Not Started';
+      csv += `"${u}","${ud.steps.size}/6","${ud.quizScore}","${status}","${ud.lastActive}"\n`;
+    });
+  }
+
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ============================================================
+//  CACHE ADMIN PASSWORD at login time (patch doLogin)
+// ============================================================
+const _origLoginBtn = document.querySelector('#login-screen .btn-gold');
+const _realDoLogin  = doLogin;
+window.doLogin = async function() {
+  _adminPassCache = document.getElementById('login-pass').value;
+  await _realDoLogin();
+};
 </script>
 </body>
 </html>
